@@ -1,0 +1,22 @@
+# When a workflow fails, have Claude Code open a fix PR.
+# The logic lives in the reusable workflow in KC-2001MS/.github.
+name: CI Auto Fix
+
+on:
+  workflow_run:
+    workflows: ["**"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: read
+  checks: read
+  id-token: write
+
+jobs:
+  auto-fix:
+    if: github.event.workflow_run.conclusion == 'failure'
+    uses: KC-2001MS/.github/.github/workflows/ci-auto-fix.yml@main
+    secrets: inherit
